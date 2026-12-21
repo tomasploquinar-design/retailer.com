@@ -25,7 +25,7 @@ export function Hero() {
           </DemoButton>
         </div>
       </div>
-      <div className="mx-auto mt-14 w-full max-w-[640px] px-5 md:mt-16 md:px-8">
+      <div className="mx-auto mt-14 w-full max-w-[560px] px-5 md:mt-16 md:px-8">
         <AgentStage />
       </div>
     </section>

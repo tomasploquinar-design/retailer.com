@@ -1,4 +1,6 @@
 import { agents } from "@/content/home";
+import { OrderPreview } from "@/components/agents/OrderPreview";
+import { VoiceCountPreview } from "@/components/agents/VoiceCountPreview";
 import { H2, Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -8,16 +10,22 @@ export function Agents() {
       <H2 id="agents-title" className="max-w-xl">
         {agents.title}
       </H2>
-      <ol className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {agents.items.map((agent, i) => (
-          <li key={agent.id}>
-            <Reveal delay={i * 0.04} className="h-full rounded-2xl border border-ink/8 bg-paper px-6 py-7">
-              <h3 className="font-display text-xl font-semibold tracking-tight">{agent.name}</h3>
-              <p className="mt-3 text-ink/65">{agent.line}</p>
-            </Reveal>
-          </li>
-        ))}
-      </ol>
+      <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        <Reveal className="rounded-2xl border border-ink/8 bg-paper p-6 md:p-8">
+          <h3 className="font-display text-2xl font-semibold tracking-tight">{agents.counting.name}</h3>
+          <p className="mt-3 max-w-md text-ink/65">{agents.counting.line}</p>
+          <div className="mt-8 rounded-2xl border border-ink/8 bg-white p-5">
+            <VoiceCountPreview />
+          </div>
+        </Reveal>
+        <Reveal delay={0.06} className="rounded-2xl border border-ink/8 bg-paper p-6 md:p-8">
+          <h3 className="font-display text-2xl font-semibold tracking-tight">{agents.ordering.name}</h3>
+          <p className="mt-3 max-w-md text-ink/65">{agents.ordering.line}</p>
+          <div className="mt-8 rounded-2xl border border-ink/8 bg-white p-5">
+            <OrderPreview />
+          </div>
+        </Reveal>
+      </div>
     </Section>
   );
 }

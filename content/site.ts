@@ -6,7 +6,8 @@ export const site = {
   wordmark: "Retailer",
   url: "https://retailer.com", // TODO: confirm production domain for canonical + OG URLs
   founderName: "Tomas Ploquin",
-  description: "The AI platform for independent grocers. Stop losing margin to back-office work.",
+  description:
+    "The AI platform for independent grocers. Count inventory by voice, then approve the vendor order.",
 } as const;
 
 export type Site = typeof site;

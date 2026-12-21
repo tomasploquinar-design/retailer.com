@@ -14,22 +14,16 @@ export function SavingsEstimator() {
     const annualSales = preset.annualSales;
     const weeklySales = annualSales / 52;
     const purchases = annualSales * (1 - savings.rates.grossMargin);
-    const annualMargin =
-      annualSales * savings.rates.countingShareOfSales +
-      purchases * savings.rates.invoiceShareOfPurchases +
-      annualSales * savings.rates.inventoryShareOfSales +
-      purchases * savings.rates.priceShareOfPurchases +
-      purchases * savings.rates.payablesShareOfPurchases +
-      annualSales * savings.rates.analyticsShareOfSales;
-    const hours = Math.max(4, Math.round(weeklySales * savings.rates.hoursPerWeeklySalesDollar));
-    const credits = purchases * savings.rates.invoiceShareOfPurchases;
-    return { margin: annualMargin, hours, credits };
+    const waste = annualSales * savings.rates.wasteShareOfSales;
+    const margin = waste + purchases * savings.rates.buyShareOfPurchases;
+    const hours = Math.max(3, Math.round(weeklySales * savings.rates.hoursPerWeeklySalesDollar));
+    return { hours, waste, margin };
   }, [preset.annualSales]);
 
   const values = {
-    margin: usd.format(estimate.margin),
     hours: String(estimate.hours),
-    credits: usd.format(estimate.credits),
+    waste: usd.format(estimate.waste),
+    margin: usd.format(estimate.margin),
   };
 
   return (

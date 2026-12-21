@@ -26,7 +26,7 @@ export default function OgImage() {
           The AI platform for independent grocers.
         </div>
         <div style={{ display: "flex", fontSize: 28, color: "#1D3FCC" }}>
-          Counting · Invoices · Vendors · Pricing · Payables · Cost
+          Voice counting · Inventory ordering
         </div>
       </div>
     ),
