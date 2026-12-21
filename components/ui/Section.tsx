@@ -22,7 +22,7 @@ export function Section({
 }) {
   return (
     <section id={id} aria-labelledby={labelledBy} className={`${tones[tone]} py-20 md:py-28 ${className}`}>
-      <div className="mx-auto w-full max-w-[1200px] px-5 md:px-8">{children}</div>
+      <div className="mx-auto w-full max-w-[1120px] px-5 md:px-8">{children}</div>
     </section>
   );
 }

@@ -1,7 +1,6 @@
-import { faq } from "@/content/home";
 import { site } from "@/content/site";
 
-/** Organization + SoftwareApplication + FAQPage structured data. */
+/** Organization + SoftwareApplication structured data. */
 export function JsonLd() {
   const data = {
     "@context": "https://schema.org",
@@ -20,20 +19,6 @@ export function JsonLd() {
         operatingSystem: "Web",
         description: site.description,
         publisher: { "@id": `${site.url}/#org` },
-        offers: {
-          "@type": "Offer",
-          price: "199",
-          priceCurrency: "USD",
-          priceSpecification: { "@type": "UnitPriceSpecification", price: "199", priceCurrency: "USD", unitCode: "MON" },
-        },
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: faq.items.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
       },
     ],
   };

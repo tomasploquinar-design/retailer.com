@@ -5,63 +5,32 @@ import { agentStage } from "@/content/home";
 
 const FRAME_MS = 3200;
 
-/** Cycles through the six store-operations agents with a small product frame for each. */
+/** Quiet cycling card for the six store-operations agents. */
 export function AgentStage() {
   const frames = agentStage.frames;
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const frame = frames[index];
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mq.matches || paused) return;
+    if (mq.matches) return;
     const id = window.setInterval(() => setIndex((i) => (i + 1) % frames.length), FRAME_MS);
     return () => window.clearInterval(id);
-  }, [frames.length, paused]);
+  }, [frames.length]);
 
   return (
-    <div
-      className="overflow-hidden rounded-[28px] border border-ink/10 bg-white shadow-lift"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      <div className="flex items-center justify-between border-b border-ink/10 px-5 py-3">
-        <p className="text-sm font-medium text-ink/70">Retailer.com</p>
-        <span className="rounded-full bg-cream px-2.5 py-0.5 text-[11px] font-semibold text-ink/70">{agentStage.label}</span>
-      </div>
-
-      <div className="grid gap-0 md:grid-cols-[0.9fr_1.1fr]">
-        <ol className="border-b border-ink/10 p-3 md:border-b-0 md:border-r">
+    <div className="rounded-2xl border border-ink/10 bg-white px-6 py-6 text-left shadow-soft md:px-8 md:py-7" aria-live="polite">
+      <div className="flex items-center justify-between gap-4">
+        <p className="text-sm text-ink/50">{String(index + 1).padStart(2, "0")} / 06</p>
+        <div className="flex gap-1.5" aria-hidden="true">
           {frames.map((item, i) => (
-            <li key={item.id}>
-              <button
-                type="button"
-                onClick={() => setIndex(i)}
-                aria-pressed={i === index}
-                className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm ${
-                  i === index ? "bg-cream font-semibold text-ink" : "text-ink/55 hover:bg-cream/70 hover:text-ink"
-                }`}
-              >
-                <span className="w-5 text-xs tabular-nums text-brand">{String(i + 1).padStart(2, "0")}</span>
-                {item.title}
-              </button>
-            </li>
+            <span key={item.id} className={`h-1.5 w-1.5 rounded-full ${i === index ? "bg-brand" : "bg-ink/15"}`} />
           ))}
-        </ol>
-
-        <div className="p-5 md:p-6" aria-live="polite">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">{frame.title}</p>
-          <p className="mt-2 font-display text-2xl font-semibold tracking-tight">{frame.status}</p>
-          <ul className="mt-5 space-y-2">
-            {frame.rows.map((row) => (
-              <li key={row.label} className="flex items-center justify-between rounded-xl bg-cream px-3 py-2.5 text-sm">
-                <span>{row.label}</span>
-                <span className="font-semibold tabular-nums">{row.value}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
+      <p className="mt-5 text-sm font-medium text-brand">{frame.title}</p>
+      <p className="mt-2 font-display text-2xl font-semibold tracking-tight md:text-3xl">{frame.status}</p>
+      <p className="mt-3 text-ink/60">{frame.detail}</p>
     </div>
   );
 }

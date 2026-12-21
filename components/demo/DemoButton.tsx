@@ -8,8 +8,8 @@ import { useDemo, type DemoIntent } from "./Providers";
 /** Every demo / ops-review button opens the same modal form. */
 export function DemoButton({
   className = btn.primary,
-  children = cta.demo,
-  intent = "demo",
+  children = cta.review,
+  intent = "review",
   onBeforeOpen,
 }: {
   className?: string;

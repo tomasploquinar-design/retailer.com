@@ -6,10 +6,10 @@ import { demoForm } from "@/content/home";
 import { btn } from "@/components/ui/styles";
 import type { DemoIntent } from "./Providers";
 
-type Field = "name" | "store" | "locations" | "wholesaler" | "phone" | "email" | "interest";
+type Field = "name" | "store" | "locations" | "phone" | "email";
 type Values = Record<Field, string>;
 
-const empty: Values = { name: "", store: "", locations: "", wholesaler: "", phone: "", email: "", interest: "" };
+const empty: Values = { name: "", store: "", locations: "", phone: "", email: "" };
 
 function validate(v: Values): Partial<Record<Field, string>> {
   const e: Partial<Record<Field, string>> = {};
@@ -18,14 +18,12 @@ function validate(v: Values): Partial<Record<Field, string>> {
   if (!v.locations) e.locations = "Please choose how many locations you have.";
   if (v.phone.replace(/\D/g, "").length < 10) e.phone = "Please enter a phone number with area code.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) e.email = "Please enter a valid email address.";
-  if (!v.interest) e.interest = "Please choose what we should look at first.";
   return e;
 }
 
 export function DemoModal({
   ref,
   formKey,
-  intent,
 }: {
   ref: Ref<HTMLDialogElement>;
   formKey: number;
@@ -41,20 +39,18 @@ export function DemoModal({
         if (e.target === e.currentTarget) e.currentTarget.close();
       }}
     >
-      <DemoForm key={formKey} titleId={titleId} intent={intent} />
+      <DemoForm key={formKey} titleId={titleId} />
     </dialog>
   );
 }
 
-function DemoForm({ titleId, intent }: { titleId: string; intent: DemoIntent }) {
+function DemoForm({ titleId }: { titleId: string }) {
   const [values, setValues] = useState<Values>(empty);
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [done, setDone] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const uid = useId();
   const fid = (f: Field) => `${uid}-${f}`;
-  const title = intent === "review" ? demoForm.reviewTitle : demoForm.demoTitle;
-  const sub = intent === "review" ? demoForm.reviewSub : demoForm.demoSub;
 
   const set = (f: Field) => (e: { target: { value: string } }) => {
     setValues((v) => ({ ...v, [f]: e.target.value }));
@@ -70,8 +66,7 @@ function DemoForm({ titleId, intent }: { titleId: string; intent: DemoIntent }) 
       formRef.current?.querySelector<HTMLElement>(`[data-field="${first}"]`)?.focus();
       return;
     }
-    // TODO: POST to the real endpoint (e.g. a Vercel serverless function or CRM webhook).
-    console.log("Demo request", { intent, ...values });
+    console.log("Store ops review request", values);
     setDone(true);
   }
 
@@ -117,9 +112,9 @@ function DemoForm({ titleId, intent }: { titleId: string; intent: DemoIntent }) 
       ) : (
         <>
           <h2 id={titleId} className="pr-8 font-display text-3xl font-semibold tracking-tight">
-            {title}
+            {demoForm.title}
           </h2>
-          <p className="mt-2 text-ink/75">{sub}</p>
+          <p className="mt-2 text-ink/70">{demoForm.sub}</p>
 
           <form ref={formRef} onSubmit={onSubmit} noValidate className="mt-6 grid gap-4 sm:grid-cols-2">
             <div>
@@ -136,7 +131,7 @@ function DemoForm({ titleId, intent }: { titleId: string; intent: DemoIntent }) 
               <input {...fieldProps("store")} autoComplete="organization" className={inputCls("store")} />
               {err("store")}
             </div>
-            <div>
+            <div className="sm:col-span-2">
               <label htmlFor={fid("locations")} className="text-sm font-medium">
                 Number of locations
               </label>
@@ -149,12 +144,6 @@ function DemoForm({ titleId, intent }: { titleId: string; intent: DemoIntent }) 
                 ))}
               </select>
               {err("locations")}
-            </div>
-            <div>
-              <label htmlFor={fid("wholesaler")} className="text-sm font-medium">
-                Primary wholesaler <span className="font-normal text-ink/70">(optional)</span>
-              </label>
-              <input {...fieldProps("wholesaler")} className={inputCls("wholesaler")} />
             </div>
             <div>
               <label htmlFor={fid("phone")} className="text-sm font-medium">
@@ -170,37 +159,9 @@ function DemoForm({ titleId, intent }: { titleId: string; intent: DemoIntent }) 
               <input {...fieldProps("email")} type="email" autoComplete="email" className={inputCls("email")} />
               {err("email")}
             </div>
-
-            <fieldset className="sm:col-span-2" aria-describedby={errors.interest ? `${fid("interest")}-err` : undefined}>
-              <legend className="text-sm font-medium">What should we look at first?</legend>
-              <div className="mt-2 grid grid-cols-2 gap-2">
-                {demoForm.interests.map((opt, i) => (
-                  <label
-                    key={opt}
-                    className="flex cursor-pointer items-center justify-center rounded-xl border border-ink/20 bg-white px-3 py-2.5 text-[15px] font-medium has-[:checked]:border-brand has-[:checked]:bg-brand has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-citrus"
-                  >
-                    <input
-                      type="radio"
-                      name="interest"
-                      value={opt}
-                      checked={values.interest === opt}
-                      onChange={set("interest")}
-                      data-field={i === 0 ? "interest" : undefined}
-                      className="sr-only"
-                    />
-                    {opt}
-                  </label>
-                ))}
-              </div>
-              {err("interest")}
-            </fieldset>
-
             <button type="submit" className={`${btn.primary} ${btn.large} sm:col-span-2`}>
-              {intent === "review" ? "Request the review" : "Request my demo"}
+              Request the review
             </button>
-            <p className="text-center text-xs text-ink/65 sm:col-span-2">
-              No commitment. We&apos;ll only use your details to set up the conversation.
-            </p>
           </form>
         </>
       )}

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Retailer.com — Store operations for independent grocers";
+export const alt = "Retailer.com — Stop losing margin to back-office work.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -23,7 +23,7 @@ export default function OgImage() {
           Retailer<span style={{ color: "#FF6B2C", fontSize: 30 }}>.com</span>
         </div>
         <div style={{ fontSize: 64, fontWeight: 700, lineHeight: 1.08, letterSpacing: -2, maxWidth: 980 }}>
-          Store operations for independent grocers.
+          Stop losing margin to back-office work.
         </div>
         <div style={{ display: "flex", fontSize: 28, color: "#1D3FCC" }}>
           Counting · Invoices · Vendors · Pricing · Payables · Cost
