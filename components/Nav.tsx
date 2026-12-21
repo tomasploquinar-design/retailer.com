@@ -19,8 +19,11 @@ export function Nav() {
   const closeDrawer = () => drawerRef.current?.close();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/10 bg-white/90 backdrop-blur">
-      <nav aria-label="Main" className="mx-auto flex h-[72px] max-w-[1200px] items-center gap-6 px-5 md:px-8">
+    <header className="sticky top-0 z-40 bg-paper/90 px-3 pt-3 backdrop-blur md:px-5">
+      <nav
+        aria-label="Main"
+        className="mx-auto flex h-14 max-w-[1200px] items-center gap-4 rounded-full border border-ink/10 bg-white/90 px-4 shadow-soft md:px-5"
+      >
         <a href="#top" aria-label={`${site.name} home`} className="shrink-0">
           <Logo />
         </a>

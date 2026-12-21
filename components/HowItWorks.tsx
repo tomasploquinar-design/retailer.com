@@ -5,7 +5,7 @@ import { btn } from "@/components/ui/styles";
 
 export function HowItWorks() {
   return (
-    <Section id="how-it-works" tone="cream" labelledBy="how-title">
+    <Section id="how-it-works" tone="white" labelledBy="how-title">
       <div className="max-w-2xl">
         <Eyebrow>{howItWorks.eyebrow}</Eyebrow>
         <H2 id="how-title">{howItWorks.title}</H2>

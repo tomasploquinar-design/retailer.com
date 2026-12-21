@@ -15,7 +15,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const title = "Retailer.com — Store operations agents for independent grocers";
+const title = "Retailer.com — Store operations for independent grocers";
 const description = site.description;
 
 export const metadata: Metadata = {
@@ -44,7 +44,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geist.variable} ${inter.variable} antialiased`}>
-      <body className="min-h-screen bg-white text-ink">{children}</body>
+      <body className="min-h-screen bg-paper text-ink">{children}</body>
     </html>
   );
 }

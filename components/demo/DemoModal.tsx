@@ -173,7 +173,7 @@ function DemoForm({ titleId, intent }: { titleId: string; intent: DemoIntent }) 
 
             <fieldset className="sm:col-span-2" aria-describedby={errors.interest ? `${fid("interest")}-err` : undefined}>
               <legend className="text-sm font-medium">What should we look at first?</legend>
-              <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+              <div className="mt-2 grid grid-cols-2 gap-2">
                 {demoForm.interests.map((opt, i) => (
                   <label
                     key={opt}

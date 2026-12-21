@@ -4,7 +4,7 @@ import { H2, Section } from "@/components/ui/Section";
 
 export function Founder() {
   return (
-    <Section tone="white" labelledBy="founder-title">
+    <Section tone="paper" labelledBy="founder-title">
       <div className="mx-auto max-w-2xl">
         <H2 id="founder-title">{founder.title}</H2>
         <p className="mt-5 text-lg text-ink/75">{founder.body}</p>

@@ -75,7 +75,7 @@ export function PriceCompareDemo() {
         <span className="h-3 w-3 rounded-full bg-[#F87171]" aria-hidden="true" />
         <span className="h-3 w-3 rounded-full bg-[#FBBF24]" aria-hidden="true" />
         <span className="h-3 w-3 rounded-full bg-[#34D399]" aria-hidden="true" />
-        <span className="ml-3 text-xs font-medium text-ink/70">Retailer.com · Ordering Agent</span>
+        <span className="ml-3 text-xs font-medium text-ink/70">Retailer.com · Price engineering</span>
         <span className="ml-auto rounded-full bg-cream px-2 py-0.5 text-[11px] font-semibold">{operate.demo.label}</span>
       </div>
 
@@ -84,12 +84,12 @@ export function PriceCompareDemo() {
         <aside aria-hidden="true" className="hidden w-48 shrink-0 border-r border-ink/10 bg-white p-3 text-sm lg:block">
           {[
             { icon: LayoutGrid, label: "Overview" },
-            { icon: BarChart3, label: "Price compare", active: true },
-            { icon: Bot, label: "Ordering" },
-            { icon: RefreshCw, label: "Orders" },
-            { icon: Boxes, label: "Inventory" },
+            { icon: Boxes, label: "Counting" },
             { icon: Truck, label: "Invoices" },
-            { icon: Store, label: "Stores" },
+            { icon: RefreshCw, label: "Vendors" },
+            { icon: BarChart3, label: "Pricing", active: true },
+            { icon: Bot, label: "Payables" },
+            { icon: Store, label: "Cost" },
           ].map(({ icon: Icon, label, active }) => (
             <div
               key={label}

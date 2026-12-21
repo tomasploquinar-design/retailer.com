@@ -3,7 +3,7 @@ import { integrations } from "@/content/home";
 
 export function Integrations() {
   return (
-    <section aria-labelledby="integrations-title" className="border-y border-ink/10 bg-white py-14">
+    <section aria-labelledby="integrations-title" className="border-y border-ink/10 bg-paper py-16">
       <div className="mx-auto w-full max-w-[1200px] px-5 text-center md:px-8">
         <h2 id="integrations-title" className="font-display text-2xl font-semibold md:text-3xl">
           {integrations.title}

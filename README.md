@@ -1,6 +1,6 @@
 # Retailer.com — marketing landing page
 
-The homepage for Retailer.com, which builds store-operations agents for independent grocers. Next.js (App Router) + TypeScript + Tailwind CSS 4. Interactive demos run on mock data in `/data`.
+The homepage for Retailer.com, which builds store-operations agents for independent grocers. Next.js (App Router) + TypeScript + Tailwind CSS 4 + Framer Motion. Interactive demos run on mock data in `/data`.
 
 ## Run locally
 
@@ -25,8 +25,8 @@ npm start          # serve the production build
 | What | Where |
 | --- | --- |
 | Brand tokens: name, founder, price, year, domain | `content/site.ts` |
-| All page copy, savings rates, agents, FAQ, nav and footer links | `content/home.ts` |
-| SKUs, suppliers and prices for the Ordering Agent demo | `data/supplier-prices.ts` |
+| All page copy, savings rates, six agents, FAQ, nav and footer links | `content/home.ts` |
+| SKUs, suppliers and prices for the price-engineering demo | `data/supplier-prices.ts` |
 | Colors, fonts, shadows (Tailwind theme tokens) | `app/globals.css` (`@theme`) |
 | Page title, description, OG/Twitter tags | `app/layout.tsx` |
 | OG share image | `app/opengraph-image.tsx` |
@@ -37,11 +37,11 @@ npm start          # serve the production build
 ```
 app/page.tsx                 assembles the sections below
 components/
-  Nav.tsx                    sticky nav
-  Hero.tsx                   headline and primary CTAs
-  SavingsEstimator.tsx       illustrative weekly savings by store size
-  Agents.tsx                 the five store-operations agents
-  OperateDeepDive.tsx        Ordering Agent price-compare demo
+  Nav.tsx                    floating pill nav
+  Hero.tsx                   typewriter headline + cycling agent stage
+  SavingsEstimator.tsx       illustrative weekly savings across the six workflows
+  Agents.tsx                 inventory counting, invoices, vendors, pricing, payables, cost analytics
+  OperateDeepDive.tsx        price-engineering compare demo
   InvoiceCheck.tsx           sample invoice / credit match
   HowItWorks.tsx             3 steps
   Integrations.tsx           file and system types
@@ -51,7 +51,7 @@ components/
   FinalCta.tsx               store ops review CTA
   Footer.tsx
   demo/                      shared demo / ops-review modal
-  ui/                        Logo, Section, button styles
+  ui/                        Logo, Section, Reveal, button styles
 ```
 
 ## Savings estimates

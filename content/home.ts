@@ -26,15 +26,21 @@ export const cta = {
 };
 
 export const hero = {
-  eyebrow: "For independent grocers",
-  title: "See what the back of your store is costing you.",
-  sub: "Retailer.com builds agents that compare supplier prices, check invoices against the delivery, watch inventory, and take payroll and lease work off the owner's desk.",
+  titleLead: "Store operations for",
+  storeTypes: [
+    "independent grocers",
+    "specialty markets",
+    "natural food stores",
+    "neighborhood supermarkets",
+    "butcher & cheese shops",
+  ],
+  sub: "Six agents handle counting, invoices, vendors, pricing, payables, and cost. You approve anything that spends money or changes a price.",
 };
 
 export const savings = {
   eyebrow: "Savings",
-  title: "A weekly number you can check against your own books.",
-  sub: "Pick a store size. The breakdown uses grocery math — purchases, invoices, shrink, and hours — and is labeled as an illustrative estimate, not a customer result.",
+  title: "A weekly number across the six workflows.",
+  sub: "Pick a store size. Each line maps to one agent. Figures are illustrative estimates for a typical independent grocer, not customer results.",
   weeklySalesLabel: "Weekly store sales",
   presets: [
     { id: "one", label: "One store", weeklySales: 75000 },
@@ -48,104 +54,192 @@ export const savings = {
    */
   rates: {
     grossMargin: 0.279,
-    supplierShareOfPurchases: 0.01,
+    countingShareOfSales: 0.0025,
     invoiceShareOfPurchases: 0.004,
-    inventoryShareOfSales: 0.004,
-    /** Illustrative back-office hours: 12 hours at $75,000 weekly sales. */
+    inventoryShareOfSales: 0.0035,
+    priceShareOfPurchases: 0.01,
+    payablesShareOfPurchases: 0.0015,
+    analyticsShareOfSales: 0.001,
     hoursPerWeeklySalesDollar: 12 / 75000,
   },
   lines: [
     {
-      id: "supplier",
-      title: "Supplier price gaps",
-      body: "Same item, different case cost across the wholesaler, DSD, and local suppliers.",
+      id: "counting",
+      title: "Inventory counting",
+      body: "Variance from counts that do not match the shelf or the back room.",
     },
     {
       id: "invoice",
-      title: "Missed invoice credits",
-      body: "Shorts, damages, and price mismatches that never get claimed.",
+      title: "Invoice processing and reconciliation",
+      body: "Shorts, damages, and prices that never get matched to the delivery.",
     },
     {
       id: "inventory",
-      title: "Inventory waste",
-      body: "A slice of shrink from ordering more perishable product than the store will sell.",
+      title: "Inventory and vendor management",
+      body: "A slice of shrink from ordering more than the store will sell.",
     },
     {
-      id: "hours",
-      title: "Back-office hours",
-      body: "Ordering, invoice matching, counts, payroll, and lease paperwork.",
+      id: "price",
+      title: "Price engineering",
+      body: "Same item, different case cost, and shelf prices that lag the new cost.",
+    },
+    {
+      id: "payables",
+      title: "Accounts payable and accounting automation",
+      body: "Duplicate bills, missed credits, and invoices waiting to be posted.",
+    },
+    {
+      id: "analytics",
+      title: "Cost analytics",
+      body: "Category cost changes that sit unnoticed until the month is closed.",
     },
   ],
   totalLabel: "Illustrative weekly savings",
   annualLabel: "About this much over a year",
   hoursLabel: "Owner or manager hours back each week",
   disclaimer:
-    "Illustrative estimate for a typical independent grocery store, based on weekly sales. Purchases assume a 27.9% gross margin (NGA/FMS, 2026). Recovery rates are conservative planning figures, not measured results from Retailer.com customers. A store ops review uses your price files and invoices.",
+    "Illustrative estimate for a typical independent grocery store, based on weekly sales. Purchases assume a 27.9% gross margin (NGA/FMS, 2026). Recovery rates are conservative planning figures, not measured results from Retailer.com customers. A store ops review uses your counts, invoices, and price files.",
   source:
     "Industry context: independent grocers averaged 3.9% shrink and 6.6% out-of-stocks in fiscal 2025. Source: NGA/FMS Independent Grocers Financial Study, 2026.",
 };
 
 export const agents = {
   eyebrow: "The agents",
-  title: "Five agents. Each one owns a job in the store.",
-  sub: "They do the matching, drafting, and chasing. You approve anything that spends money or files a claim.",
+  title: "Six agents. One job each.",
+  sub: "They count, match, order, price, pay, and explain cost. You approve the decisions.",
   items: [
     {
-      id: "ordering",
-      name: "Ordering & Supplier Price Agent",
-      does: "Compares this week's price files and drafts every supplier order.",
+      id: "counting",
+      name: "Inventory counting",
+      does: "Turns shelf and back-room counts into an on-hand number the rest of the store can trust.",
       dayToDay: [
-        "Lines up the wholesaler, DSD, and local prices for each item, by pack size.",
-        "Respects volume commitments so a cheaper case does not break the supply agreement.",
-        "Drafts each supplier's order. You approve it before anything is sent.",
+        "Collects counts by department and flags gaps against the last POS on-hand.",
+        "Calls out items that were counted twice, skipped, or entered in the wrong pack.",
+        "Updates the working inventory so ordering and invoices use the same number.",
       ],
     },
     {
       id: "invoice",
-      name: "Invoice & Vendor Credit Agent",
-      does: "Checks every invoice against what arrived and what you were quoted.",
+      name: "Invoice processing and reconciliation",
+      does: "Reads the invoice, matches it to the order and the receiving count, and drafts the credit.",
       dayToDay: [
-        "Matches the invoice to the purchase order and the receiving count.",
+        "Pulls line items from PDFs, EDI, and portal invoices.",
         "Flags shorts, damages, and prices that do not match the deal sheet.",
-        "Drafts the credit request so the claim does not sit in a drawer.",
+        "Holds the invoice until the credit is claimed or you approve the exception.",
       ],
     },
     {
       id: "inventory",
-      name: "Inventory & Margin Agent",
-      does: "Watches what is on hand, what is coming, and what is not turning.",
+      name: "Inventory and vendor management",
+      does: "Watches what is on hand, what is coming, and which vendor should fill the next order.",
       dayToDay: [
-        "Uses sales and on-hand counts to suggest reorder quantities.",
-        "Calls out items that will expire or sit past a normal turn.",
-        "Shows which categories are giving margin back through waste or overbuying.",
+        "Suggests reorder quantities from sales, counts, and inbound deliveries.",
+        "Keeps vendor catalogs, pack sizes, and lead times in one place.",
+        "Respects wholesaler minimums so a cheaper case does not break the agreement.",
       ],
     },
     {
-      id: "payroll",
-      name: "Payroll Agent",
-      does: "Gets hours, overtime, and missing punches ready before payroll is due.",
+      id: "price",
+      name: "Price engineering",
+      does: "Compares supplier case costs and shows where the shelf price no longer covers the new cost.",
       dayToDay: [
-        "Collects clock-ins and flags missed punches and unexpected overtime.",
-        "Prepares the payroll summary for the owner or bookkeeper to review.",
-        "Keeps a record of who worked which department that week.",
+        "Lines up wholesaler, DSD, and local prices by UPC and pack size.",
+        "Flags items whose cost moved and whose retail margin fell below your target.",
+        "Drafts the price or supplier change. You approve it before anything goes live.",
       ],
     },
     {
-      id: "lease",
-      name: "Real Estate & Lease Ops Agent",
-      does: "Tracks the lease, CAM charges, and dates that cost money if they slip.",
+      id: "payables",
+      name: "Accounts payable and accounting automation",
+      does: "Queues approved invoices for payment and posts the matching entries.",
       dayToDay: [
-        "Keeps renewal, option, and notice dates in one place.",
-        "Checks CAM and occupancy invoices against the lease terms.",
-        "Flags charges that do not match what the lease says you owe.",
+        "Groups invoices by vendor, due date, and credit memo.",
+        "Stops a bill that was already paid or does not match a received order.",
+        "Prepares the payable batch and the accounting export for your bookkeeper.",
+      ],
+    },
+    {
+      id: "analytics",
+      name: "Cost analytics",
+      does: "Shows where cost, shrink, and margin moved this week, by department and vendor.",
+      dayToDay: [
+        "Tracks case-cost changes as invoices land.",
+        "Breaks out shrink and waste by department after counts post.",
+        "Surfaces the few items that moved margin, instead of a full spreadsheet.",
+      ],
+    },
+  ],
+};
+
+export const agentStage = {
+  label: "Demo data",
+  frames: [
+    {
+      id: "counting",
+      title: "Inventory counting",
+      status: "Aisle 4 count posted",
+      rows: [
+        { label: "Whole milk, gal", value: "18 on hand" },
+        { label: "Large eggs, 15 dz", value: "6 on hand" },
+        { label: "Hass avocados", value: "Count short 4" },
+      ],
+    },
+    {
+      id: "invoice",
+      title: "Invoice processing and reconciliation",
+      status: "3 exceptions on INV\u20112841",
+      rows: [
+        { label: "Roma tomatoes", value: "Short 2 cs" },
+        { label: "Spring mix", value: "1 cs damaged" },
+        { label: "Draft credit", value: "$101.90" },
+      ],
+    },
+    {
+      id: "inventory",
+      title: "Inventory and vendor management",
+      status: "Thursday order draft",
+      rows: [
+        { label: "Bananas, 40 lb", value: "Co-op $28.60" },
+        { label: "Canola oil, 35 lb", value: "Hold · minimum" },
+        { label: "Milk, 4 gal", value: "DSD $13.72" },
+      ],
+    },
+    {
+      id: "price",
+      title: "Price engineering",
+      status: "4 shelf prices lag cost",
+      rows: [
+        { label: "Eggs, dozen", value: "Cost +$0.18" },
+        { label: "Target margin", value: "32%" },
+        { label: "Suggested retail", value: "$3.49" },
+      ],
+    },
+    {
+      id: "payables",
+      title: "Accounts payable and accounting automation",
+      status: "Payment batch ready",
+      rows: [
+        { label: "Approved invoices", value: "11" },
+        { label: "Held for credit", value: "2" },
+        { label: "Due this week", value: "$18,420" },
+      ],
+    },
+    {
+      id: "analytics",
+      title: "Cost analytics",
+      status: "Week of Dec 14",
+      rows: [
+        { label: "Produce shrink", value: "4.6%" },
+        { label: "Dairy cost", value: "+1.2 pts" },
+        { label: "Items to review", value: "7" },
       ],
     },
   ],
 };
 
 export const operate = {
-  eyebrow: "Ordering & Supplier Price Agent",
-  title: "Compare every source, then approve the orders.",
+  eyebrow: "Price engineering",
+  title: "Compare every source, then approve the change.",
   sub: "Sample price files for a typical independent. Switch items, keep your wholesaler minimums, and see the draft orders.",
   demo: {
     label: "Demo data",
@@ -160,7 +254,7 @@ export const operate = {
 };
 
 export const invoices = {
-  eyebrow: "Invoice & Vendor Credit Agent",
+  eyebrow: "Invoice processing and reconciliation",
   title: "Catch the credit before the invoice is paid.",
   sub: "A sample produce delivery. The agent matches the invoice to the count and drafts the claim.",
   rows: [
@@ -177,35 +271,35 @@ export const howItWorks = {
   title: "Start with last month's paperwork.",
   steps: [
     {
-      title: "Send price files, invoices, and a POS export",
+      title: "Send counts, invoices, price files, and a POS export",
       body: "Spreadsheets, PDFs, EDI, or portal downloads are enough. You do not rebuild the catalog by hand.",
     },
     {
-      title: "We match items and turn the agents on",
-      body: "UPCs and pack sizes get lined up across suppliers. You review the first drafts before anything goes out.",
+      title: "We match items and turn the six agents on",
+      body: "UPCs and pack sizes get lined up across vendors. You review the first drafts before anything posts or goes out.",
     },
     {
       title: "You approve. The agents keep watch.",
-      body: "Orders, credits, counts, payroll, and lease dates come back as a short list of decisions.",
+      body: "Counts, credits, orders, prices, payables, and cost changes come back as a short list of decisions.",
     },
   ],
 };
 
 export const integrations = {
   title: "Works with the files and systems you already have",
-  items: ["Grocery POS", "Wholesaler price files", "DSD invoices", "EDI and PDFs", "Receiving counts", "Timeclock exports"],
+  items: ["Grocery POS", "Wholesaler price files", "Vendor invoices", "EDI and PDFs", "Receiving counts", "Accounting export"],
 };
 
 export const founder = {
   title: "Built for the work after the doors close.",
-  body: "Independent grocers run on thin margins. The money leaks out in case costs, unpaid credits, shrink, and hours spent on paperwork. Retailer.com is building the agents that take that work on.",
+  body: "Independent grocers run on thin margins. The money leaks out in bad counts, unpaid credits, shrink, stale shelf prices, and invoices waiting to be posted. Retailer.com is building the six agents that take that work on.",
 };
 
 export const pricing = {
-  title: "One monthly price for the store ops agents.",
+  title: "One monthly price for the six store ops agents.",
   bullets: [
-    "Ordering, invoices, inventory, payroll, and lease ops",
-    "You approve orders and credit claims",
+    "Counting, invoices, vendors, pricing, payables, and cost analytics",
+    "You approve orders, credits, and price changes",
     "No commissions and no long-term contract",
   ],
   priceSuffix: "/month",
@@ -216,39 +310,43 @@ export const faq = {
   title: "Questions grocers ask us",
   items: [
     {
-      q: "Will this conflict with my wholesaler agreement?",
-      a: "It is built not to. You can enter volume commitments, and the Ordering Agent will only flag switches that keep you within them. You decide every change.",
+      q: "How does inventory counting work with my POS?",
+      a: "Counts post against the on-hand number from your POS. The counting agent flags gaps, skipped items, and pack-size mistakes before ordering or invoices use that inventory.",
+    },
+    {
+      q: "What do you need to reconcile an invoice?",
+      a: "The invoice, the purchase order or order confirmation, and a receiving count. Photos of damages help when you have them. The agent drafts the credit; you approve it.",
+    },
+    {
+      q: "Will vendor management conflict with my wholesaler agreement?",
+      a: "It is built not to. You can enter volume commitments, and the agent will only flag switches that keep you within them. You decide every change.",
+    },
+    {
+      q: "What does price engineering change?",
+      a: "It compares supplier case costs and shows shelf prices that no longer hit your margin after a cost change. Nothing on the shelf or in an order changes until you approve it.",
+    },
+    {
+      q: "Does accounts payable pay a vendor without asking me?",
+      a: "No. The agent queues approved invoices, holds exceptions, and prepares the payment batch and accounting export. You release payment.",
+    },
+    {
+      q: "What does cost analytics show?",
+      a: "Weekly cost, shrink, and margin by department and vendor, using the counts and invoices already in the system. It points to the items that moved, not a full data dump.",
     },
     {
       q: "How do you get supplier pricing?",
       a: "We import the price files and catalogs your suppliers already send — EDI, spreadsheets, PDFs, or portal exports — and match them by UPC and pack size. Your pricing stays private to your account.",
     },
     {
-      q: "Does an agent order or file a credit without asking me?",
-      a: "No. Agents draft orders and credit requests. You approve them. You can auto-approve specific items later if you want.",
-    },
-    {
-      q: "What do you need from me to check invoices?",
-      a: "The invoice, the purchase order or order confirmation, and a receiving count. Photos of damages help when you have them.",
-    },
-    {
-      q: "Which POS systems do you work with?",
-      a: "We connect to grocery POS systems to read sales and on-hand inventory. Tell us yours on a demo call and we will confirm the connection before you sign up.",
-    },
-    {
-      q: "How long does setup take?",
-      a: "Most stores can review the first matched catalog and draft orders within two weeks, once we have price files, recent invoices, and a POS export.",
-    },
-    {
       q: "Do I own my store data?",
-      a: "Yes. Price files, invoices, inventory, and payroll records stay yours, and you can export them.",
+      a: "Yes. Counts, invoices, inventory, price files, and payables records stay yours, and you can export them.",
     },
   ] satisfies Faq[],
 };
 
 export const finalCta = {
-  title: "Bring last month's invoices and price files.",
-  sub: "We will walk through where the store is overpaying, which credits were missed, and how many hours the back office is taking.",
+  title: "Bring last month's counts, invoices, and price files.",
+  sub: "We will walk through counting gaps, missed credits, vendor costs, shelf prices, payables, and where cost moved.",
 };
 
 export const footer = {
@@ -259,9 +357,16 @@ export const footer = {
 export const demoForm = {
   demoTitle: "Request a demo",
   reviewTitle: "Request a store ops review",
-  demoSub: "We will walk through the agents on a sample store, then talk about yours.",
-  reviewSub: "Share how the store buys, receives, and closes the books. We will tell you what an ops review needs from you.",
+  demoSub: "We will walk through the six agents on a sample store, then talk about yours.",
+  reviewSub: "Share how the store counts, receives, prices, and pays vendors. We will tell you what an ops review needs from you.",
   locations: ["1", "2–5", "6–15", "16+"],
-  interests: ["Ordering", "Invoices", "Inventory", "Payroll", "Leases"],
+  interests: [
+    "Inventory counting",
+    "Invoice reconciliation",
+    "Vendors and inventory",
+    "Price engineering",
+    "Payables",
+    "Cost analytics",
+  ],
   success: "Thanks — we will follow up within one business day.",
 };

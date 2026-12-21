@@ -9,7 +9,7 @@ export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   const uid = useId();
   return (
-    <section id="faq" aria-labelledby="faq-title" className="bg-white py-16 md:py-24">
+    <section id="faq" aria-labelledby="faq-title" className="bg-white py-20 md:py-28">
       <div className="mx-auto grid w-full max-w-[1200px] gap-10 px-5 md:grid-cols-[0.8fr_1.2fr] md:px-8">
         <H2 id="faq-title">{faq.title}</H2>
         <div className="divide-y divide-ink/10 border-y border-ink/10">

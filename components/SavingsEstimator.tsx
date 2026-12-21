@@ -18,31 +18,29 @@ export function SavingsEstimator() {
   const estimate = useMemo(() => {
     const sales = clampSales(weeklySales);
     const purchases = sales * (1 - savings.rates.grossMargin);
-    const supplier = purchases * savings.rates.supplierShareOfPurchases;
-    const invoice = purchases * savings.rates.invoiceShareOfPurchases;
-    const inventory = sales * savings.rates.inventoryShareOfSales;
-    const weekly = supplier + invoice + inventory;
+    const amounts = {
+      counting: sales * savings.rates.countingShareOfSales,
+      invoice: purchases * savings.rates.invoiceShareOfPurchases,
+      inventory: sales * savings.rates.inventoryShareOfSales,
+      price: purchases * savings.rates.priceShareOfPurchases,
+      payables: purchases * savings.rates.payablesShareOfPurchases,
+      analytics: sales * savings.rates.analyticsShareOfSales,
+    };
+    const weekly = Object.values(amounts).reduce((sum, n) => sum + n, 0);
     const hours = Math.max(8, Math.round(sales * savings.rates.hoursPerWeeklySalesDollar));
-    return { sales, supplier, invoice, inventory, weekly, annual: weekly * 52, hours };
+    return { amounts, weekly, annual: weekly * 52, hours };
   }, [weeklySales]);
 
-  const amounts: Record<string, string> = {
-    supplier: usd.format(estimate.supplier),
-    invoice: usd.format(estimate.invoice),
-    inventory: usd.format(estimate.inventory),
-    hours: `${estimate.hours} hrs`,
-  };
-
   return (
-    <Section id="savings" tone="cream" labelledBy="savings-title">
+    <Section id="savings" tone="white" labelledBy="savings-title">
       <div className="max-w-2xl">
         <Eyebrow>{savings.eyebrow}</Eyebrow>
         <H2 id="savings-title">{savings.title}</H2>
-        <p className="mt-4 text-lg text-ink/75">{savings.sub}</p>
+        <p className="mt-4 text-lg text-ink/70">{savings.sub}</p>
       </div>
 
-      <div className="mt-10 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-        <div className="rounded-2xl border border-ink/10 bg-white p-6 shadow-soft md:p-8">
+      <div className="mt-10 grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+        <div className="rounded-2xl border border-ink/10 bg-paper p-6 md:p-8">
           <p className="text-sm font-semibold text-ink/70">Store size</p>
           <div role="group" aria-label="Store size" className="mt-3 grid grid-cols-3 gap-2">
             {savings.presets.map((p) => (
@@ -83,7 +81,7 @@ export function SavingsEstimator() {
           <p className="mt-3 text-sm text-ink/60">Change the weekly sales figure to match your store.</p>
         </div>
 
-        <div className="rounded-2xl border border-ink/10 bg-white p-6 shadow-soft md:p-8">
+        <div className="rounded-2xl border border-ink/10 bg-white p-6 md:p-8">
           <dl className="divide-y divide-ink/10">
             {savings.lines.map((line) => (
               <div key={line.id} className="flex items-start justify-between gap-6 py-4 first:pt-0">
@@ -91,7 +89,9 @@ export function SavingsEstimator() {
                   <dt className="font-semibold">{line.title}</dt>
                   <dd className="mt-1 text-sm text-ink/65">{line.body}</dd>
                 </div>
-                <dd className="shrink-0 font-display text-2xl font-semibold tabular-nums">{amounts[line.id]}</dd>
+                <dd className="shrink-0 font-display text-2xl font-semibold tabular-nums">
+                  {usd.format(estimate.amounts[line.id as keyof typeof estimate.amounts])}
+                </dd>
               </div>
             ))}
           </dl>

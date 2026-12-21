@@ -3,7 +3,7 @@ import { Eyebrow, H2, Section } from "@/components/ui/Section";
 
 export function InvoiceCheck() {
   return (
-    <Section id="invoices" tone="white" labelledBy="invoices-title">
+    <Section id="invoices" tone="paper" labelledBy="invoices-title">
       <div className="max-w-2xl">
         <Eyebrow>{invoices.eyebrow}</Eyebrow>
         <H2 id="invoices-title">{invoices.title}</H2>

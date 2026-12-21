@@ -5,7 +5,7 @@ import { PriceCompareDemo } from "./operate/PriceCompareDemo";
 
 export function OperateDeepDive() {
   return (
-    <Section id="operate" tone="ink" labelledBy="operate-title">
+    <Section id="price" tone="ink" labelledBy="operate-title">
       <div className="max-w-3xl">
         <Eyebrow tone="light">{operate.eyebrow}</Eyebrow>
         <H2 id="operate-title">{operate.title}</H2>

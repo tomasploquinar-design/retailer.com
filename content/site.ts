@@ -11,7 +11,7 @@ export const site = {
   price: "$199",
   year: "2026",
   description:
-    "Retailer.com builds AI agents that help independent grocers compare supplier prices, place orders, catch invoice errors, manage inventory, and handle payroll and lease work.",
+    "Retailer.com builds AI agents for independent grocers: inventory counting, invoice reconciliation, vendor management, price engineering, accounts payable, and cost analytics.",
 } as const;
 
 export type Site = typeof site;

@@ -3,7 +3,8 @@
 @theme {
   /* Brand palette */
   --color-ink: #0e1424; /* blue-black */
-  --color-cream: #f4f6fb; /* neutral mist: panels, cards, phone screens. Page background is white. */
+  --color-paper: #f6f5f2; /* warm page background */
+  --color-cream: #f4f6fb; /* neutral mist: panels and cards */
   --color-brand: #2b59ff; /* primary blue */
   --color-brand-dark: #1d3fcc; /* buttons and text on white (~8:1 with white) */
   --color-brand-light: #9db4ff; /* blue for text on ink backgrounds */
@@ -41,7 +42,7 @@ html {
 }
 
 body {
-  background: #ffffff;
+  background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
 }

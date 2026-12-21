@@ -7,7 +7,7 @@ import { btn } from "@/components/ui/styles";
 
 export function PricingTeaser() {
   return (
-    <Section id="pricing" tone="cream" labelledBy="pricing-title">
+    <Section id="pricing" tone="paper" labelledBy="pricing-title">
       <div className="mx-auto max-w-xl rounded-2xl border border-ink/10 bg-white p-8 shadow-soft md:p-10">
         <h2 id="pricing-title" className="font-display text-3xl font-semibold leading-tight tracking-tight">
           {pricing.title}
