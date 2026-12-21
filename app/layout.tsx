@@ -15,7 +15,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const title = "Retailer.com — Stop losing margin to back-office work.";
+const title = "Retailer.com — The AI platform for independent grocers";
 const description = site.description;
 
 export const metadata: Metadata = {

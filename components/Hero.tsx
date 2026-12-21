@@ -7,20 +7,18 @@ import { btn } from "@/components/ui/styles";
 export function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="bg-paper pb-20 pt-16 md:pb-28 md:pt-24">
-      <div className="mx-auto w-full max-w-[880px] px-5 text-center md:px-8">
+      <div className="mx-auto w-full max-w-[1100px] px-5 text-center md:px-8">
         <h1
           id="hero-title"
-          className="font-display text-[40px] font-semibold leading-[1.02] tracking-[-0.045em] text-ink sm:text-[60px] lg:text-[72px]"
+          className="font-display text-[40px] font-semibold leading-[1.02] tracking-[-0.045em] text-ink sm:text-[56px] lg:text-[68px]"
         >
-          {hero.title}
-        </h1>
-        <p className="mx-auto mt-6 max-w-[36rem] text-lg text-ink/65 md:text-xl">
-          {hero.subLead}{" "}
-          <span className="inline-block min-w-[12ch] text-left font-medium text-ink sm:min-w-[22ch]">
+          {hero.titleLead}
+          <span className="mt-1 block min-h-[2.2em] text-brand-dark sm:min-h-[1.15em] sm:whitespace-nowrap">
             <Typewriter words={hero.storeTypes} />
           </span>
-          <span className="sr-only"> {hero.storeTypes.join(", ")}.</span>
-        </p>
+          <span className="sr-only"> independent food retailers: {hero.storeTypes.join(", ")}.</span>
+        </h1>
+        <p className="mx-auto mt-6 max-w-[36rem] text-lg text-ink/65 md:text-xl">{hero.sub}</p>
         <div className="mt-8">
           <DemoButton intent="review" className={`${btn.primary} ${btn.large}`}>
             {cta.review}

@@ -15,8 +15,7 @@ export const cta = {
 };
 
 export const hero = {
-  title: "Stop losing margin to back-office work.",
-  subLead: "Six agents for",
+  titleLead: "The AI platform for",
   storeTypes: [
     "independent grocers",
     "specialty markets",
@@ -24,6 +23,7 @@ export const hero = {
     "neighborhood supermarkets",
     "butcher & cheese shops",
   ],
+  sub: "Stop losing margin to back-office work.",
 };
 
 export const agents = {
