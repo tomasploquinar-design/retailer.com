@@ -1,71 +1,16 @@
 "use client";
 
-import { ChevronDown, Menu, X } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
-import { nav } from "@/content/home";
+import { Menu, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { cta, nav } from "@/content/home";
 import { site } from "@/content/site";
 import { DemoButton } from "@/components/demo/DemoButton";
 import { Logo } from "@/components/ui/Logo";
 import { btn } from "@/components/ui/styles";
 
-type NavItem = { label: string; href: string; desc: string };
-
-function MenuColumn({
-  title,
-  items,
-  accent,
-  onNavigate,
-}: {
-  title: string;
-  items: NavItem[];
-  accent: "brand" | "slate";
-  onNavigate: () => void;
-}) {
-  return (
-    <div>
-      <p className={`mb-2 px-3 text-xs font-semibold uppercase tracking-[0.14em] ${accent === "brand" ? "text-brand" : "text-navy"}`}>
-        {title}
-      </p>
-      <ul>
-        {items.map((i) => (
-          <li key={i.label}>
-            <a href={i.href} onClick={onNavigate} className="block rounded-xl px-3 py-2 hover:bg-cream">
-              <span className="block font-medium">{i.label}</span>
-              <span className="block text-sm text-ink/70">{i.desc}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 export function Nav() {
-  const [productOpen, setProductOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const menuId = useId();
-  const productRef = useRef<HTMLDivElement>(null);
   const drawerRef = useRef<HTMLDialogElement>(null);
-
-  // Close the mega-menu on outside click or Escape.
-  useEffect(() => {
-    if (!productOpen) return;
-    const onDown = (e: MouseEvent) => {
-      if (!productRef.current?.contains(e.target as Node)) setProductOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setProductOpen(false);
-        productRef.current?.querySelector("button")?.focus();
-      }
-    };
-    document.addEventListener("mousedown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [productOpen]);
 
   const openDrawer = () => {
     drawerRef.current?.showModal();
@@ -81,28 +26,6 @@ export function Nav() {
         </a>
 
         <div className="hidden flex-1 items-center justify-center gap-1 lg:flex">
-          <div ref={productRef} className="relative">
-            <button
-              type="button"
-              aria-expanded={productOpen}
-              aria-controls={menuId}
-              onClick={() => setProductOpen((o) => !o)}
-              className="flex items-center gap-1 rounded-full px-3 py-2 text-[15px] font-medium hover:bg-ink/5"
-            >
-              Product
-              <ChevronDown className={`h-4 w-4 transition-transform ${productOpen ? "rotate-180" : ""}`} aria-hidden="true" />
-            </button>
-            <div
-              id={menuId}
-              hidden={!productOpen}
-              className="absolute left-0 top-full mt-2 w-[620px] rounded-2xl border border-ink/10 bg-white p-4 shadow-lift"
-            >
-              <div className="grid grid-cols-2 gap-4">
-                <MenuColumn title={nav.grow.title} items={nav.grow.items} accent="brand" onNavigate={() => setProductOpen(false)} />
-                <MenuColumn title={nav.operate.title} items={nav.operate.items} accent="slate" onNavigate={() => setProductOpen(false)} />
-              </div>
-            </div>
-          </div>
           {nav.links.map((l) => (
             <a key={l.label} href={l.href} className="rounded-full px-3 py-2 text-[15px] font-medium hover:bg-ink/5">
               {l.label}
@@ -111,11 +34,8 @@ export function Nav() {
         </div>
 
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
-          <a href={site.loginHref} className="hidden rounded-full px-3 py-2 text-[15px] font-medium hover:bg-ink/5 sm:inline-flex">
-            Log in
-          </a>
           <span className="hidden sm:block">
-            <DemoButton className={`${btn.dark} ${btn.small}`} />
+            <DemoButton className={`${btn.dark} ${btn.small}`}>{cta.demo}</DemoButton>
           </span>
           <button
             type="button"
@@ -130,7 +50,6 @@ export function Nav() {
         </div>
       </nav>
 
-      {/* Mobile drawer: native <dialog> gives focus trapping and Escape-to-close. */}
       <dialog
         ref={drawerRef}
         aria-label="Menu"
@@ -147,26 +66,19 @@ export function Nav() {
               <X className="h-6 w-6" aria-hidden="true" />
             </button>
           </div>
-          <div className="flex-1 space-y-6 px-2 py-6">
-            <MenuColumn title={nav.grow.title} items={nav.grow.items} accent="brand" onNavigate={closeDrawer} />
-            <MenuColumn title={nav.operate.title} items={nav.operate.items} accent="slate" onNavigate={closeDrawer} />
-            <ul className="border-t border-ink/10 pt-4">
-              {nav.links.map((l) => (
-                <li key={l.label}>
-                  <a href={l.href} onClick={closeDrawer} className="block rounded-xl px-3 py-2.5 font-medium hover:bg-white">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a href={site.loginHref} className="block rounded-xl px-3 py-2.5 font-medium hover:bg-white">
-                  Log in
+          <ul className="flex-1 px-2 py-6">
+            {nav.links.map((l) => (
+              <li key={l.label}>
+                <a href={l.href} onClick={closeDrawer} className="block rounded-xl px-3 py-2.5 font-medium hover:bg-cream">
+                  {l.label}
                 </a>
               </li>
-            </ul>
-          </div>
+            ))}
+          </ul>
           <div className="border-t border-ink/10 p-5">
-            <DemoButton className={`${btn.dark} w-full`} onBeforeOpen={closeDrawer} />
+            <DemoButton className={`${btn.dark} w-full`} onBeforeOpen={closeDrawer}>
+              {cta.demo}
+            </DemoButton>
           </div>
         </div>
       </dialog>

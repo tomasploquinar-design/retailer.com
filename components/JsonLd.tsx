@@ -11,13 +11,13 @@ export function JsonLd() {
         "@id": `${site.url}/#org`,
         name: site.name,
         url: site.url,
-        // TODO: add logo URL, sameAs (social profiles) and contactPoint once {{PHONE}}/{{EMAIL}} are set.
+        founder: { "@type": "Person", name: site.founderName },
       },
       {
         "@type": "SoftwareApplication",
         name: site.name,
         applicationCategory: "BusinessApplication",
-        operatingSystem: "Web, iOS, Android",
+        operatingSystem: "Web",
         description: site.description,
         publisher: { "@id": `${site.url}/#org` },
         offers: {
@@ -26,7 +26,6 @@ export function JsonLd() {
           priceCurrency: "USD",
           priceSpecification: { "@type": "UnitPriceSpecification", price: "199", priceCurrency: "USD", unitCode: "MON" },
         },
-        // Do not add aggregateRating until ratings are real.
       },
       {
         "@type": "FAQPage",

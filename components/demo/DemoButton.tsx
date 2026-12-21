@@ -3,24 +3,31 @@
 import type { ReactNode } from "react";
 import { cta } from "@/content/home";
 import { btn } from "@/components/ui/styles";
-import { useDemo } from "./Providers";
+import { useDemo, type DemoIntent } from "./Providers";
 
-/** Every "Get a free demo" button opens the same modal form. */
+/** Every demo / ops-review button opens the same modal form. */
 export function DemoButton({
   className = btn.primary,
   children = cta.demo,
+  intent = "demo",
   onBeforeOpen,
 }: {
   className?: string;
   children?: ReactNode;
+  intent?: DemoIntent;
   onBeforeOpen?: () => void;
 }) {
   const { openDemo } = useDemo();
   return (
-    <button type="button" className={className} onClick={() => {
+    <button
+      type="button"
+      className={className}
+      onClick={() => {
         onBeforeOpen?.();
-        openDemo();
-      }} aria-haspopup="dialog">
+        openDemo(intent);
+      }}
+      aria-haspopup="dialog"
+    >
       {children}
     </button>
   );

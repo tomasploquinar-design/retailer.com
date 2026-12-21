@@ -15,9 +15,8 @@ const inter = Inter({
   display: "swap",
 });
 
-const title = "Retailer.com — The AI Platform for Independent Grocers";
-const description =
-  "Grow online sales and protect margins. Retailer.com gives independent grocers a website with local SEO, commission-free ordering, a branded app and loyalty — plus supplier price comparison and smart reordering.";
+const title = "Retailer.com — Store operations agents for independent grocers";
+const description = site.description;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

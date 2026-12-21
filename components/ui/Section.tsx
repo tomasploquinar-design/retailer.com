@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 const tones = {
-  cream: "bg-white text-ink",
+  cream: "bg-cream text-ink",
   white: "bg-white text-ink",
   ink: "bg-ink text-cream",
 } as const;
