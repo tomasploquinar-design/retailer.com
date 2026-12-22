@@ -1,6 +1,6 @@
-# Retailer.com — marketing landing page
+# Grocer — marketing landing page
 
-The homepage for Retailer.com. Next.js (App Router) + TypeScript + Tailwind CSS 4 + Framer Motion.
+The homepage for Grocer (`joingrocer.com`). Next.js (App Router) + TypeScript + Tailwind CSS 4 + Framer Motion.
 
 ## Run locally
 

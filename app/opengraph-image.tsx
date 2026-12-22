@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Retailer.com — The AI platform for independent grocers";
+export const alt = "Grocer — The AI platform for independent grocers";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -19,15 +19,11 @@ export default function OgImage() {
           color: "#0E1424",
         }}
       >
-        <div style={{ display: "flex", alignItems: "baseline", fontSize: 44, fontWeight: 700 }}>
-          Retailer<span style={{ color: "#FF6B2C", fontSize: 30 }}>.com</span>
-        </div>
+        <div style={{ display: "flex", fontSize: 44, fontWeight: 700 }}>Grocer</div>
         <div style={{ fontSize: 64, fontWeight: 700, lineHeight: 1.08, letterSpacing: -2, maxWidth: 980 }}>
           The AI platform for independent grocers.
         </div>
-        <div style={{ display: "flex", fontSize: 28, color: "#1D3FCC" }}>
-          Voice counting · Inventory ordering
-        </div>
+        <div style={{ display: "flex", fontSize: 28, color: "#1D3FCC" }}>Ordering Agent · joingrocer.com</div>
       </div>
     ),
     size,

@@ -5,7 +5,7 @@
 
 export const nav = {
   links: [
-    { label: "Agents", href: "#agents" },
+    { label: "Ordering", href: "#agents" },
     { label: "Savings", href: "#savings" },
   ],
 };
@@ -27,30 +27,48 @@ export const hero = {
 };
 
 export const agents = {
-  title: "Two agents for counting and ordering",
-  counting: {
-    name: "Voice AI Inventory Counting",
-    line: "Walk the aisle and count out loud. The count is captured as you speak.",
-    transcript: "Hass avocados, six. Whole milk, eighteen. Eggs, four — low.",
-    counts: [
-      { item: "Hass avocados", qty: "6", note: "Low" },
-      { item: "Whole milk, gal", qty: "18", note: "" },
-      { item: "Large eggs", qty: "4", note: "Low" },
-    ],
-  },
-  ordering: {
-    name: "Inventory Ordering",
-    line: "Live counts become a vendor order. You approve it before anything is sent.",
-    rows: [
-      { item: "Hass avocados", qty: "4 cs", vendor: "Co-op", price: "$30.75" },
-      { item: "Whole milk, gal", qty: "12 cs", vendor: "DSD", price: "$13.72" },
-      { item: "Large eggs", qty: "6 cs", vendor: "Co-op", price: "$41.85" },
-    ],
-  },
-};
+  title: "The Ordering Agent",
+  name: "Ordering Agent",
+  line: "Tracks pars, drafts distributor POs, and follows up with vendors. You approve before anything is sent.",
+  frames: [
+    {
+      id: "par",
+      label: "01  Pars",
+      title: "Below par",
+      rows: [
+        { item: "Hass avocados", detail: "6 on hand · par 24", note: "Reorder" },
+        { item: "Whole milk, gal", detail: "18 on hand · par 36", note: "Reorder" },
+        { item: "Large eggs", detail: "4 on hand · par 20", note: "Reorder" },
+      ],
+      footer: "3 items need a reorder",
+    },
+    {
+      id: "po",
+      label: "02  Order",
+      title: "Thursday order draft",
+      rows: [
+        { item: "Hass avocados", detail: "4 cs · Co-op", price: "$30.75" },
+        { item: "Whole milk, gal", detail: "12 cs · DSD", price: "$13.72" },
+        { item: "Large eggs", detail: "6 cs · Co-op", price: "$41.85" },
+      ],
+      footer: "Ready for approval",
+    },
+    {
+      id: "follow",
+      label: "03  Follow-up",
+      title: "Vendor follow-up",
+      rows: [
+        { item: "Co-op produce", detail: "PO-1842 · sent 7:12am", note: "Confirmed" },
+        { item: "DSD dairy", detail: "PO-1843 · sent 7:12am", note: "Waiting" },
+        { item: "Egg vendor", detail: "PO-1844 · delivery Friday", note: "Scheduled" },
+      ],
+      footer: "Follow-ups stay with the agent",
+    },
+  ],
+} as const;
 
 export const savings = {
-  title: "What counting and ordering can recover",
+  title: "What better ordering can recover",
   presets: [
     { id: "2m", label: "$2M", annualSales: 2_000_000 },
     { id: "5m", label: "$5M", annualSales: 5_000_000 },
@@ -58,13 +76,13 @@ export const savings = {
   ],
   rates: {
     grossMargin: 0.279,
-    wasteShareOfSales: 0.006,
-    buyShareOfPurchases: 0.004,
-    hoursPerWeeklySalesDollar: 8 / 75000,
+    wasteShareOfSales: 0.004,
+    buyShareOfPurchases: 0.003,
+    hoursPerWeeklySalesDollar: 6 / 75000,
   },
   metrics: [
-    { id: "hours", label: "Weekly counting and ordering hours saved" },
-    { id: "waste", label: "Annual shrink and over-order waste avoided" },
+    { id: "hours", label: "Weekly ordering hours saved" },
+    { id: "waste", label: "Annual over-order waste avoided" },
     { id: "margin", label: "Annual margin recovered" },
   ],
   footnote: "Illustrative estimates for a typical independent grocery store.",

@@ -19,7 +19,6 @@ export function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
         className={`font-display text-[22px] font-semibold tracking-[-0.03em] ${tone === "light" ? "text-cream" : "text-ink"}`}
       >
         {site.wordmark}
-        <span className="text-[15px] text-citrus">.com</span>
       </span>
     </span>
   );
