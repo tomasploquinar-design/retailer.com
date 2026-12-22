@@ -1,19 +1,17 @@
-import { cta, finalCta } from "@/content/home";
-import { DemoButton } from "@/components/demo/DemoButton";
-import { btn } from "@/components/ui/styles";
+import { finalCta } from "@/content/home";
+import { StoreField } from "@/components/demo/StoreField";
 
 export function FinalCta() {
   return (
-    <section aria-labelledby="final-title" className="bg-white py-24 md:py-32">
-      <div className="mx-auto w-full max-w-[720px] px-5 text-center md:px-8">
-        <h2 id="final-title" className="font-display text-[36px] font-semibold leading-[1.05] tracking-tight md:text-5xl">
+    <section aria-labelledby="final-title" className="bg-paper px-3 pb-6 md:px-6">
+      <div className="shelf-lines mx-auto max-w-[1320px] rounded-[28px] bg-brand-dark px-4 py-20 text-center text-white md:rounded-[40px] md:py-28">
+        <h2
+          id="final-title"
+          className="mx-auto max-w-3xl text-balance font-display text-[38px] font-semibold leading-[1.03] tracking-[-0.04em] md:text-6xl"
+        >
           {finalCta.title}
         </h2>
-        <div className="mt-8">
-          <DemoButton intent="review" className={`${btn.primary} ${btn.large}`}>
-            {cta.review}
-          </DemoButton>
-        </div>
+        <StoreField className="mt-9" />
       </div>
     </section>
   );

@@ -1,33 +1,24 @@
 "use client";
 
 import { CheckCircle2, X } from "lucide-react";
-import { useId, useRef, useState, type FormEvent, type Ref } from "react";
+import { useId, useRef, useState, useTransition, type FormEvent, type Ref } from "react";
+import { requestReview } from "@/app/actions";
 import { demoForm } from "@/content/home";
+import { validateReview, type ReviewErrors, type ReviewField, type ReviewValues } from "@/lib/review-request";
 import { btn } from "@/components/ui/styles";
-import type { DemoIntent } from "./Providers";
 
-type Field = "name" | "store" | "locations" | "phone" | "email";
-type Values = Record<Field, string>;
+type Field = ReviewField;
 
-const empty: Values = { name: "", store: "", locations: "", phone: "", email: "" };
-
-function validate(v: Values): Partial<Record<Field, string>> {
-  const e: Partial<Record<Field, string>> = {};
-  if (!v.name.trim()) e.name = "Please enter your name.";
-  if (!v.store.trim()) e.store = "Please enter your store name.";
-  if (!v.locations) e.locations = "Please choose how many locations you have.";
-  if (v.phone.replace(/\D/g, "").length < 10) e.phone = "Please enter a phone number with area code.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) e.email = "Please enter a valid email address.";
-  return e;
-}
+const empty: ReviewValues = { name: "", store: "", locations: "", phone: "", email: "" };
 
 export function DemoModal({
   ref,
   formKey,
+  store,
 }: {
   ref: Ref<HTMLDialogElement>;
   formKey: number;
-  intent: DemoIntent;
+  store: string;
 }) {
   const titleId = useId();
   return (
@@ -39,15 +30,19 @@ export function DemoModal({
         if (e.target === e.currentTarget) e.currentTarget.close();
       }}
     >
-      <DemoForm key={formKey} titleId={titleId} />
+      <DemoForm key={formKey} titleId={titleId} store={store} />
     </dialog>
   );
 }
 
-function DemoForm({ titleId }: { titleId: string }) {
-  const [values, setValues] = useState<Values>(empty);
-  const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
+function DemoForm({ titleId, store }: { titleId: string; store: string }) {
+  const [values, setValues] = useState<ReviewValues>({ ...empty, store });
+  const [errors, setErrors] = useState<ReviewErrors>({});
   const [done, setDone] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [website, setWebsite] = useState("");
+  const [pending, startTransition] = useTransition();
+  const sending = useRef(false); // blocks a second click before `pending` renders
   const formRef = useRef<HTMLFormElement>(null);
   const uid = useId();
   const fid = (f: Field) => `${uid}-${f}`;
@@ -59,15 +54,30 @@ function DemoForm({ titleId }: { titleId: string }) {
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
-    const errs = validate(values);
+    if (sending.current) return;
+    setFailed(false);
+    if (showErrors(validateReview(values))) return;
+    sending.current = true;
+    startTransition(async () => {
+      try {
+        const result = await requestReview({ ...values, website });
+        if (result.ok) setDone(true);
+        else if (!showErrors(result.errors ?? {})) setFailed(true);
+      } catch {
+        // Offline, or the page is older than the current deployment.
+        setFailed(true);
+      } finally {
+        sending.current = false;
+      }
+    });
+  }
+
+  /** Shows field errors, focuses the first one, and reports whether there were any. */
+  function showErrors(errs: ReviewErrors) {
     setErrors(errs);
     const first = Object.keys(errs)[0] as Field | undefined;
-    if (first) {
-      formRef.current?.querySelector<HTMLElement>(`[data-field="${first}"]`)?.focus();
-      return;
-    }
-    console.log("Store ops review request", values);
-    setDone(true);
+    if (first) formRef.current?.querySelector<HTMLElement>(`[data-field="${first}"]`)?.focus();
+    return Boolean(first);
   }
 
   const inputCls = (f: Field) =>
@@ -159,8 +169,23 @@ function DemoForm({ titleId }: { titleId: string }) {
               <input {...fieldProps("email")} type="email" autoComplete="email" className={inputCls("email")} />
               {err("email")}
             </div>
-            <button type="submit" className={`${btn.primary} ${btn.large} sm:col-span-2`}>
-              Request the review
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor={`${uid}-website`}>Leave this empty</label>
+              <input
+                id={`${uid}-website`}
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+              />
+            </div>
+            {failed && (
+              <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800 sm:col-span-2">
+                {demoForm.failure}
+              </p>
+            )}
+            <button type="submit" disabled={pending} className={`${btn.primary} ${btn.large} sm:col-span-2`}>
+              {pending ? "Sending…" : "Request the review"}
             </button>
           </form>
         </>

@@ -8,6 +8,7 @@
   --color-brand: #2b59ff; /* primary blue */
   --color-brand-dark: #1d3fcc; /* buttons and text on white (~8:1 with white) */
   --color-brand-light: #9db4ff; /* blue for text on ink backgrounds */
+  --color-tag: #ffd84a; /* shelf-tag yellow: best price and approvals */
   --color-citrus: #ff6b2c;
   --color-citrus-dark: #e85a1d;
   --color-wheat: #e9d8a6;
@@ -52,6 +53,11 @@ body {
   outline: 3px solid var(--color-citrus);
   outline-offset: 2px;
   border-radius: 6px;
+}
+
+/* Faint shelf rails behind the blue panels */
+.shelf-lines {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 94px, rgb(255 255 255 / 0.1) 94px 96px);
 }
 
 .no-scrollbar {

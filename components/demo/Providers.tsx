@@ -4,10 +4,9 @@ import { MotionConfig } from "framer-motion";
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
 import { DemoModal } from "./DemoModal";
 
-export type DemoIntent = "demo" | "review";
-
 interface DemoContextValue {
-  openDemo: (intent?: DemoIntent) => void;
+  /** Opens the review form, optionally with the store name already filled in. */
+  openDemo: (store?: string) => void;
 }
 
 const DemoContext = createContext<DemoContextValue | null>(null);
@@ -20,12 +19,10 @@ export function useDemo() {
 
 export function Providers({ children }: { children: ReactNode }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [formKey, setFormKey] = useState(0);
-  const [intent, setIntent] = useState<DemoIntent>("demo");
+  const [form, setForm] = useState({ key: 0, store: "" });
 
-  const openDemo = useCallback((next: DemoIntent = "demo") => {
-    setIntent(next);
-    setFormKey((k) => k + 1);
+  const openDemo = useCallback((store = "") => {
+    setForm((f) => ({ key: f.key + 1, store }));
     dialogRef.current?.showModal();
   }, []);
 
@@ -33,7 +30,7 @@ export function Providers({ children }: { children: ReactNode }) {
     <MotionConfig reducedMotion="user">
       <DemoContext.Provider value={{ openDemo }}>
         {children}
-        <DemoModal ref={dialogRef} formKey={formKey} intent={intent} />
+        <DemoModal ref={dialogRef} formKey={form.key} store={form.store} />
       </DemoContext.Provider>
     </MotionConfig>
   );
