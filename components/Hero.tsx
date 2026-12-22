@@ -18,7 +18,7 @@ export function Hero() {
           </span>
           <span className="sr-only"> independent food retailers: {hero.storeTypes.join(", ")}.</span>
         </h1>
-        <p className="mx-auto mt-6 max-w-[36rem] text-lg text-ink/65 md:text-xl">{hero.sub}</p>
+        <p className="mx-auto mt-6 max-w-[40rem] text-balance text-lg text-ink/65 md:text-xl">{hero.sub}</p>
         <div className="mt-8">
           <DemoButton intent="review" className={`${btn.primary} ${btn.large}`}>
             {cta.review}

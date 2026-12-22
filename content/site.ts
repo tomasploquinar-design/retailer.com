@@ -7,7 +7,7 @@ export const site = {
   url: "https://joingrocer.com",
   founderName: "Tomas Ploquin",
   description:
-    "The AI platform for independent grocers. The Ordering Agent drafts vendor reorders from par levels so you stop over-ordering, running out, or placing orders by hand.",
+    "The AI platform for independent grocers. Buy from all your suppliers in one place, at the best price available.",
 } as const;
 
 export type Site = typeof site;

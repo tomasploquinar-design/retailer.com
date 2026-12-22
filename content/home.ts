@@ -23,7 +23,7 @@ export const hero = {
     "neighborhood supermarkets",
     "butcher & cheese shops",
   ],
-  sub: "Stop losing margin to back-office work.",
+  sub: "Buy from all your suppliers in one place, at the best price available.",
 };
 
 export const agents = {
