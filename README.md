@@ -18,8 +18,17 @@ npm run lint
 | What | Where |
 | --- | --- |
 | Brand tokens | `content/site.ts` |
-| Homepage copy, agents, savings rates | `content/home.ts` |
+| Homepage copy, savings rates | `content/home.ts` |
+| Sample order, suppliers and prices | `content/order.ts` |
 | Colors, fonts, shadows | `app/globals.css` |
 | Page title and description | `app/layout.tsx` |
+
+## Review requests
+
+The review form saves to the `review_requests` table in Postgres (`app/actions.ts`, `db/schema.sql`). It needs `DATABASE_URL`, both locally in `.env.local` and on Vercel.
+
+```bash
+npm run db:setup   # creates the table; safe to run again
+```
 
 The savings estimator shows illustrative estimates for a typical independent grocery store, not customer results.
