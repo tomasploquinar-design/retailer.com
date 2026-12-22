@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Retailer.com — The AI Platform for Independent Grocers";
+export const alt = "Grocer — The AI platform for independent grocers";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,20 +15,15 @@ export default function OgImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "#FFFFFF",
+          background: "#F6F5F2",
           color: "#0E1424",
         }}
       >
-        <div style={{ display: "flex", alignItems: "baseline", fontSize: 44, fontWeight: 700 }}>
-          Retailer<span style={{ color: "#FF6B2C", fontSize: 30 }}>.com</span>
+        <div style={{ display: "flex", fontSize: 44, fontWeight: 700 }}>Grocer</div>
+        <div style={{ fontSize: 64, fontWeight: 700, lineHeight: 1.08, letterSpacing: -2, maxWidth: 980 }}>
+          The AI platform for independent grocers.
         </div>
-        <div style={{ fontSize: 68, fontWeight: 700, lineHeight: 1.05, letterSpacing: -2, maxWidth: 980 }}>
-          The AI platform for independent grocers, bakeries, co-ops and specialty food shops.
-        </div>
-        <div style={{ display: "flex", gap: 16 }}>
-          <div style={{ background: "#2B59FF", color: "white", padding: "12px 24px", borderRadius: 999, fontSize: 28 }}>Grow</div>
-          <div style={{ background: "#16245C", color: "white", padding: "12px 24px", borderRadius: 999, fontSize: 28 }}>Operate</div>
-        </div>
+        <div style={{ display: "flex", fontSize: 28, color: "#1D3FCC" }}>Ordering Agent · joingrocer.com</div>
       </div>
     ),
     size,

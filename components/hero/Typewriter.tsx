@@ -19,7 +19,6 @@ export function Typewriter({ words, className = "" }: { words: string[]; classNa
   const [deleting, setDeleting] = useState(false);
   const [animate, setAnimate] = useState(false);
 
-  // Only animate on the client, and never for users who prefer reduced motion.
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setAnimate(!mq.matches);

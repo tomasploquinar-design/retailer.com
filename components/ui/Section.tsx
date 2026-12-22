@@ -1,14 +1,15 @@
 import type { ReactNode } from "react";
 
 const tones = {
-  cream: "bg-white text-ink",
+  paper: "bg-paper text-ink",
+  cream: "bg-cream text-ink",
   white: "bg-white text-ink",
   ink: "bg-ink text-cream",
 } as const;
 
 export function Section({
   id,
-  tone = "cream",
+  tone = "paper",
   className = "",
   children,
   labelledBy,
@@ -20,8 +21,8 @@ export function Section({
   labelledBy?: string;
 }) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={`${tones[tone]} py-16 md:py-24 ${className}`}>
-      <div className="mx-auto w-full max-w-[1200px] px-5 md:px-8">{children}</div>
+    <section id={id} aria-labelledby={labelledBy} className={`${tones[tone]} py-20 md:py-28 ${className}`}>
+      <div className="mx-auto w-full max-w-[1120px] px-5 md:px-8">{children}</div>
     </section>
   );
 }

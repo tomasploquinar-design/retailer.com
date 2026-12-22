@@ -4,8 +4,10 @@ import { MotionConfig } from "framer-motion";
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
 import { DemoModal } from "./DemoModal";
 
+export type DemoIntent = "demo" | "review";
+
 interface DemoContextValue {
-  openDemo: () => void;
+  openDemo: (intent?: DemoIntent) => void;
 }
 
 const DemoContext = createContext<DemoContextValue | null>(null);
@@ -18,10 +20,11 @@ export function useDemo() {
 
 export function Providers({ children }: { children: ReactNode }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  // Bumping the key remounts the form so every open starts fresh.
   const [formKey, setFormKey] = useState(0);
+  const [intent, setIntent] = useState<DemoIntent>("demo");
 
-  const openDemo = useCallback(() => {
+  const openDemo = useCallback((next: DemoIntent = "demo") => {
+    setIntent(next);
     setFormKey((k) => k + 1);
     dialogRef.current?.showModal();
   }, []);
@@ -30,7 +33,7 @@ export function Providers({ children }: { children: ReactNode }) {
     <MotionConfig reducedMotion="user">
       <DemoContext.Provider value={{ openDemo }}>
         {children}
-        <DemoModal ref={dialogRef} formKey={formKey} />
+        <DemoModal ref={dialogRef} formKey={formKey} intent={intent} />
       </DemoContext.Provider>
     </MotionConfig>
   );

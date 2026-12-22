@@ -1,20 +1,10 @@
-import { AnnouncementBar } from "@/components/AnnouncementBar";
+import { Agents } from "@/components/Agents";
 import { FinalCta } from "@/components/FinalCta";
-import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
-import { Founder } from "@/components/Founder";
-import { GrowDeepDive } from "@/components/GrowDeepDive";
 import { Hero } from "@/components/Hero";
-import { HowItWorks } from "@/components/HowItWorks";
-import { Integrations } from "@/components/Integrations";
 import { JsonLd } from "@/components/JsonLd";
-import { MarketStats } from "@/components/MarketStats";
 import { Nav } from "@/components/Nav";
-import { OperateDeepDive } from "@/components/OperateDeepDive";
-import { Pillars } from "@/components/Pillars";
-import { PricingTeaser } from "@/components/PricingTeaser";
-import { ResultsCarousel } from "@/components/ResultsCarousel";
-import { Testimonials } from "@/components/Testimonials";
+import { SavingsEstimator } from "@/components/SavingsEstimator";
 import { Providers } from "@/components/demo/Providers";
 
 export default function Home() {
@@ -27,21 +17,11 @@ export default function Home() {
       >
         Skip to content
       </a>
-      <AnnouncementBar />
       <Nav />
       <main id="main">
         <Hero />
-        <MarketStats />
-        <Pillars />
-        <ResultsCarousel />
-        <GrowDeepDive />
-        <OperateDeepDive />
-        <HowItWorks />
-        <Testimonials />
-        <Integrations />
-        <Founder />
-        <PricingTeaser />
-        <Faq />
+        <Agents />
+        <SavingsEstimator />
         <FinalCta />
       </main>
       <Footer />

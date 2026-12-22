@@ -4,11 +4,12 @@ import { CheckCircle2, X } from "lucide-react";
 import { useId, useRef, useState, type FormEvent, type Ref } from "react";
 import { demoForm } from "@/content/home";
 import { btn } from "@/components/ui/styles";
+import type { DemoIntent } from "./Providers";
 
-type Field = "name" | "store" | "locations" | "wholesaler" | "phone" | "email" | "interest";
+type Field = "name" | "store" | "locations" | "phone" | "email";
 type Values = Record<Field, string>;
 
-const empty: Values = { name: "", store: "", locations: "", wholesaler: "", phone: "", email: "", interest: "" };
+const empty: Values = { name: "", store: "", locations: "", phone: "", email: "" };
 
 function validate(v: Values): Partial<Record<Field, string>> {
   const e: Partial<Record<Field, string>> = {};
@@ -17,11 +18,17 @@ function validate(v: Values): Partial<Record<Field, string>> {
   if (!v.locations) e.locations = "Please choose how many locations you have.";
   if (v.phone.replace(/\D/g, "").length < 10) e.phone = "Please enter a phone number with area code.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) e.email = "Please enter a valid email address.";
-  if (!v.interest) e.interest = "Please choose what you want first.";
   return e;
 }
 
-export function DemoModal({ ref, formKey }: { ref: Ref<HTMLDialogElement>; formKey: number }) {
+export function DemoModal({
+  ref,
+  formKey,
+}: {
+  ref: Ref<HTMLDialogElement>;
+  formKey: number;
+  intent: DemoIntent;
+}) {
   const titleId = useId();
   return (
     <dialog
@@ -29,7 +36,6 @@ export function DemoModal({ ref, formKey }: { ref: Ref<HTMLDialogElement>; formK
       aria-labelledby={titleId}
       className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-ink/10 bg-white p-0 text-ink shadow-lift"
       onClick={(e) => {
-        // Click on the backdrop (the dialog element itself) closes it.
         if (e.target === e.currentTarget) e.currentTarget.close();
       }}
     >
@@ -60,8 +66,7 @@ function DemoForm({ titleId }: { titleId: string }) {
       formRef.current?.querySelector<HTMLElement>(`[data-field="${first}"]`)?.focus();
       return;
     }
-    // TODO: POST to the real endpoint (e.g. a Vercel serverless function or CRM webhook).
-    console.log("Demo request", values);
+    console.log("Store ops review request", values);
     setDone(true);
   }
 
@@ -109,79 +114,54 @@ function DemoForm({ titleId }: { titleId: string }) {
           <h2 id={titleId} className="pr-8 font-display text-3xl font-semibold tracking-tight">
             {demoForm.title}
           </h2>
-          <p className="mt-2 text-ink/75">{demoForm.sub}</p>
+          <p className="mt-2 text-ink/70">{demoForm.sub}</p>
 
           <form ref={formRef} onSubmit={onSubmit} noValidate className="mt-6 grid gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor={fid("name")} className="text-sm font-medium">Your name</label>
+              <label htmlFor={fid("name")} className="text-sm font-medium">
+                Your name
+              </label>
               <input {...fieldProps("name")} autoComplete="name" className={inputCls("name")} />
               {err("name")}
             </div>
             <div>
-              <label htmlFor={fid("store")} className="text-sm font-medium">Store name</label>
+              <label htmlFor={fid("store")} className="text-sm font-medium">
+                Store name
+              </label>
               <input {...fieldProps("store")} autoComplete="organization" className={inputCls("store")} />
               {err("store")}
             </div>
-            <div>
-              <label htmlFor={fid("locations")} className="text-sm font-medium">Number of locations</label>
+            <div className="sm:col-span-2">
+              <label htmlFor={fid("locations")} className="text-sm font-medium">
+                Number of locations
+              </label>
               <select {...fieldProps("locations")} className={inputCls("locations")}>
                 <option value="">Select…</option>
                 {demoForm.locations.map((l) => (
-                  <option key={l} value={l}>{l}</option>
+                  <option key={l} value={l}>
+                    {l}
+                  </option>
                 ))}
               </select>
               {err("locations")}
             </div>
             <div>
-              <label htmlFor={fid("wholesaler")} className="text-sm font-medium">
-                Primary wholesaler <span className="font-normal text-ink/70">(optional)</span>
+              <label htmlFor={fid("phone")} className="text-sm font-medium">
+                Phone
               </label>
-              <input {...fieldProps("wholesaler")} className={inputCls("wholesaler")} />
-            </div>
-            <div>
-              <label htmlFor={fid("phone")} className="text-sm font-medium">Phone</label>
               <input {...fieldProps("phone")} type="tel" autoComplete="tel" className={inputCls("phone")} />
               {err("phone")}
             </div>
             <div>
-              <label htmlFor={fid("email")} className="text-sm font-medium">Email</label>
+              <label htmlFor={fid("email")} className="text-sm font-medium">
+                Email
+              </label>
               <input {...fieldProps("email")} type="email" autoComplete="email" className={inputCls("email")} />
               {err("email")}
             </div>
-
-            <fieldset
-              className="sm:col-span-2"
-              aria-describedby={errors.interest ? `${fid("interest")}-err` : undefined}
-            >
-              <legend className="text-sm font-medium">What do you want first?</legend>
-              <div className="mt-2 grid grid-cols-3 gap-2">
-                {demoForm.interests.map((opt, i) => (
-                  <label
-                    key={opt}
-                    className="flex cursor-pointer items-center justify-center rounded-xl border border-ink/20 bg-white px-3 py-2.5 text-[15px] font-medium has-[:checked]:border-brand has-[:checked]:bg-brand has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-citrus"
-                  >
-                    <input
-                      type="radio"
-                      name="interest"
-                      value={opt}
-                      checked={values.interest === opt}
-                      onChange={set("interest")}
-                      data-field={i === 0 ? "interest" : undefined}
-                      className="sr-only"
-                    />
-                    {opt}
-                  </label>
-                ))}
-              </div>
-              {err("interest")}
-            </fieldset>
-
             <button type="submit" className={`${btn.primary} ${btn.large} sm:col-span-2`}>
-              Request my demo
+              Request the review
             </button>
-            <p className="text-center text-xs text-ink/65 sm:col-span-2">
-              No commitment. We&apos;ll only use your details to set up your demo.
-            </p>
           </form>
         </>
       )}

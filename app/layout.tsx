@@ -15,9 +15,8 @@ const inter = Inter({
   display: "swap",
 });
 
-const title = "Retailer.com — The AI Platform for Independent Grocers";
-const description =
-  "Grow online sales and protect margins. Retailer.com gives independent grocers a website with local SEO, commission-free ordering, a branded app and loyalty — plus supplier price comparison and smart reordering.";
+const title = "Grocer — The AI platform for independent grocers";
+const description = site.description;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -45,7 +44,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geist.variable} ${inter.variable} antialiased`}>
-      <body className="min-h-screen bg-white text-ink">{children}</body>
+      <body className="min-h-screen bg-paper text-ink">{children}</body>
     </html>
   );
 }
