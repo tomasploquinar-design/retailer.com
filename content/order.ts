@@ -1,6 +1,7 @@
 /**
  * Sample order used by the hero demo and the price comparison.
- * Suppliers and prices are illustrative; both sections label them as examples.
+ * The distributors are real wholesale channels. The prices are illustrative, and both
+ * sections label them as examples.
  */
 export interface Offer {
   supplier: string;
@@ -16,65 +17,14 @@ export interface OrderItem {
   onHand: number;
   par: number;
   cases: number;
-  /** Supplier the store buys from out of habit. */
+  /** Distributor the store buys from out of habit. */
   usual: string;
   offers: Offer[];
 }
 
 export const orderItems: OrderItem[] = [
   {
-    id: "avocados",
-    name: "Hass avocados",
-    pack: "48 ct case",
-    unit: "each",
-    unitsPerCase: 48,
-    onHand: 22,
-    par: 200,
-    cases: 4,
-    usual: "Broadline",
-    offers: [
-      { supplier: "Broadline", price: 36.9 },
-      { supplier: "Co-op", price: 30.75 },
-      { supplier: "Produce house", price: 33.25 },
-      { supplier: "Cash & carry", price: 32.4 },
-    ],
-  },
-  {
-    id: "milk",
-    name: "Whole milk",
-    pack: "4 × 1 gal case",
-    unit: "gal",
-    unitsPerCase: 4,
-    onHand: 18,
-    par: 66,
-    cases: 12,
-    usual: "Co-op",
-    offers: [
-      { supplier: "Broadline", price: 15.4 },
-      { supplier: "Co-op", price: 14.35 },
-      { supplier: "Local dairy", price: 13.72 },
-      { supplier: "Cash & carry", price: 14.95 },
-    ],
-  },
-  {
-    id: "eggs",
-    name: "Large eggs",
-    pack: "15 dozen case",
-    unit: "doz",
-    unitsPerCase: 15,
-    onHand: 11,
-    par: 100,
-    cases: 6,
-    usual: "Broadline",
-    offers: [
-      { supplier: "Broadline", price: 47.6 },
-      { supplier: "Egg farm", price: 43.1 },
-      { supplier: "Cash & carry", price: 44.75 },
-      { supplier: "Co-op", price: 41.85 },
-    ],
-  },
-  {
-    id: "oil",
+    id: "olive-oil",
     name: "Olive oil",
     pack: "12 × 500 ml case",
     unit: "bottle",
@@ -82,12 +32,63 @@ export const orderItems: OrderItem[] = [
     onHand: 5,
     par: 28,
     cases: 2,
-    usual: "Importer",
+    usual: "UNFI",
     offers: [
-      { supplier: "Importer", price: 84 },
-      { supplier: "Broadline", price: 78.4 },
-      { supplier: "Co-op", price: 81.25 },
-      { supplier: "Cash & carry", price: 86.5 },
+      { supplier: "KeHE", price: 78.4 },
+      { supplier: "UNFI", price: 84 },
+      { supplier: "Faire", price: 86.5 },
+      { supplier: "Airgoods", price: 81.25 },
+    ],
+  },
+  {
+    id: "tortilla-chips",
+    name: "Tortilla chips",
+    pack: "12 × 11 oz case",
+    unit: "bag",
+    unitsPerCase: 12,
+    onHand: 14,
+    par: 84,
+    cases: 6,
+    usual: "KeHE",
+    offers: [
+      { supplier: "KeHE", price: 38.9 },
+      { supplier: "UNFI", price: 35.4 },
+      { supplier: "Faire", price: 41.5 },
+      { supplier: "Airgoods", price: 37.25 },
+    ],
+  },
+  {
+    id: "chocolate",
+    name: "Dark chocolate bars",
+    pack: "12 × 3 oz case",
+    unit: "bar",
+    unitsPerCase: 12,
+    onHand: 9,
+    par: 56,
+    cases: 4,
+    usual: "KeHE",
+    offers: [
+      { supplier: "KeHE", price: 34.8 },
+      { supplier: "UNFI", price: 33.6 },
+      { supplier: "Faire", price: 30.75 },
+      { supplier: "Airgoods", price: 32.4 },
+    ],
+  },
+  {
+    id: "hot-sauce",
+    name: "Hot sauce",
+    pack: "12 × 5 oz case",
+    unit: "bottle",
+    unitsPerCase: 12,
+    onHand: 7,
+    par: 42,
+    cases: 3,
+    usual: "UNFI",
+    offers: [
+      { supplier: "KeHE", price: 46.2 },
+      { supplier: "UNFI", price: 47.6 },
+      { supplier: "Faire", price: 44.75 },
+      { supplier: "Airgoods", price: 41.85 },
     ],
   },
 ];
