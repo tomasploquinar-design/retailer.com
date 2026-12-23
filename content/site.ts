@@ -7,7 +7,7 @@ export const site = {
   url: "https://joingrocer.com",
   founderName: "Tomas Ploquin",
   description:
-    "The AI platform for independent grocers. Buy from all your suppliers in one place, at the best price available.",
+    "The wholesale ordering agent for independent grocers. Compare case prices across distributors like KeHE, UNFI, Faire and Airgoods, and order from all of them in one place.",
 } as const;
 
 export type Site = typeof site;

@@ -5,6 +5,7 @@
 
 export const nav = {
   links: [
+    { label: "Distributors", href: "#distributors" },
     { label: "Prices", href: "#prices" },
     { label: "How it works", href: "#how-it-works" },
     { label: "Savings", href: "#savings" },
@@ -17,7 +18,7 @@ export const cta = {
 };
 
 export const hero = {
-  titleLead: "The AI platform for",
+  titleLead: "The wholesale ordering agent for",
   storeTypes: [
     "independent grocers",
     "specialty markets",
@@ -25,25 +26,35 @@ export const hero = {
     "neighborhood supermarkets",
     "butcher & cheese shops",
   ],
-  sub: "Buy from all your suppliers in one place, at the best price available.",
+  sub: "One AI agent compares case prices across KeHE, UNFI, Faire, Airgoods and more, then orders from all of them in one place.",
+};
+
+export const channels = {
+  title: "Every distributor, one order",
+  sub: "Stop logging in to a different portal for each one. Tell one agent what the store needs, and it orders across the wholesale channels grocers buy from.",
+  groups: [
+    { label: "Wholesale distributors", names: ["KeHE", "UNFI", "C&S Wholesale", "AWG"] },
+    { label: "Wholesale marketplaces", names: ["Faire", "Airgoods", "Mable"] },
+    { label: "Local and direct", names: ["Regional distributors", "Farms", "Brands"] },
+  ],
 };
 
 export const prices = {
-  title: "One case, four different prices",
-  sub: "The Ordering Agent checks every supplier you buy from, on every line, before it drafts the order.",
-  footnote: "Example suppliers and prices.",
+  title: "Same case, four wholesale prices",
+  sub: "The Ordering Agent compares the case price at each distributor, on every line, before it drafts your order.",
+  footnote: "Example prices, not live quotes.",
 };
 
 export const day = {
-  title: "Order day takes one tap",
+  title: "One approval, every distributor",
   sub: "The agent does the checking, comparing and chasing. Nothing is sent until you approve it.",
   steps: [
     { time: "5:40 am", who: "agent", title: "Checks your pars", text: "Finds everything that is running low." },
-    { time: "5:42 am", who: "agent", title: "Compares suppliers", text: "Picks the best price for each line." },
-    { time: "5:45 am", who: "agent", title: "Drafts the POs", text: "One for each supplier, ready to read." },
+    { time: "5:42 am", who: "agent", title: "Compares distributors", text: "Picks the best case price for each line." },
+    { time: "5:45 am", who: "agent", title: "Builds one order", text: "Every distributor on one screen, ready to read." },
     { time: "7:10 am", who: "you", title: "Approve the order", text: "Change a quantity first if you like." },
-    { time: "7:12 am", who: "agent", title: "Sends every PO", text: "Each supplier gets their own order." },
-    { time: "2:00 pm", who: "agent", title: "Chases the quiet ones", text: "Follows up with vendors who have not confirmed." },
+    { time: "7:12 am", who: "agent", title: "Sends every PO", text: "Each distributor gets its own purchase order." },
+    { time: "2:00 pm", who: "agent", title: "Chases the quiet ones", text: "Follows up with distributors that have not confirmed." },
   ],
 } as const;
 
@@ -61,7 +72,7 @@ export const savings = {
 };
 
 export const finalCta = {
-  title: "See what your next order should cost.",
+  title: "See what your next wholesale order should cost.",
 };
 
 export const demoForm = {

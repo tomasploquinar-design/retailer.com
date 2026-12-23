@@ -19,7 +19,7 @@ npm run lint
 | --- | --- |
 | Brand tokens | `content/site.ts` |
 | Homepage copy, savings rates | `content/home.ts` |
-| Sample order, suppliers and prices | `content/order.ts` |
+| Sample order, distributors and prices | `content/order.ts` |
 | Colors, fonts, shadows | `app/globals.css` |
 | Page title and description | `app/layout.tsx` |
 

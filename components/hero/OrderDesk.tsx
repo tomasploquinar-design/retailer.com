@@ -46,8 +46,8 @@ export function OrderDesk() {
       <div className="rounded-3xl bg-white p-5 text-ink shadow-lift sm:p-6">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="font-display text-xl font-semibold tracking-tight sm:text-2xl">Thursday order</p>
-            <p className="mt-0.5 text-sm text-ink/65">Sample order</p>
+            <p className="font-display text-xl font-semibold tracking-tight sm:text-2xl">Wholesale order</p>
+            <p className="mt-0.5 text-sm text-ink/65">Sample order, example prices</p>
           </div>
           <span
             className={`shrink-0 rounded-full px-3 py-1 text-sm font-medium ${sent ? "bg-brand/10 text-brand-dark" : "bg-tag text-ink"}`}
@@ -105,7 +105,7 @@ export function OrderDesk() {
           <p className="text-sm text-ink/65">
             <span className="font-semibold text-brand-dark">{money(saved)} less</span>
             <br />
-            than your usual suppliers
+            than your usual distributors
           </p>
           <p className="font-display text-3xl font-semibold tabular-nums tracking-tight">{money(total)}</p>
         </div>

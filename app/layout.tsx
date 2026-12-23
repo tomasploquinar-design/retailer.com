@@ -15,7 +15,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const title = "Grocer — The AI platform for independent grocers";
+const title = "Grocer — The wholesale ordering agent for independent grocers";
 const description = site.description;
 
 export const metadata: Metadata = {

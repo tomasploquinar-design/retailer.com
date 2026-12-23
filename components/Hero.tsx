@@ -9,9 +9,9 @@ export function Hero() {
       <div className="mx-auto w-full max-w-[1100px] px-5 text-center md:px-8">
         <h1
           id="hero-title"
-          className="font-display text-[37px] font-semibold leading-[1.02] tracking-[-0.045em] text-ink sm:text-[60px] lg:text-[76px]"
+          className="font-display text-[37px] font-semibold leading-[1.02] tracking-[-0.045em] text-ink sm:text-[60px] lg:text-[62px] xl:text-[70px]"
         >
-          {hero.titleLead}
+          <span className="block text-balance">{hero.titleLead}</span>
           <span className="mt-1 block min-h-[2.1em] text-brand-dark sm:min-h-[1.15em] sm:whitespace-nowrap">
             <Typewriter words={hero.storeTypes} />
           </span>
